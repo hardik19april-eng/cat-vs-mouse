@@ -1,0 +1,150 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <title>mouse vs cat</title>
+    </head>
+    <body>
+        <h1>Mouse vs cat</h1>
+        <p>catch the mouse!!but note that you have to avoid the cat... and also note that you just have 30 seconds</p>
+
+        <h2>score: <span id="score">0</span></h2>
+        <h2>time: <span id="time">30</span>seconds</h2>
+
+        <p id="message">press the start game button to play</p>
+        <button onclick="startGame()">start game</button>
+
+        <h3>the game has some rules!! you can't play according to your own rules, you have to follow my rules! don't forget that this game is mine..!</h3>
+        <p>mouse = +1 point</p>
+        <p>cat = -2 points</p>
+        <p>click as quickly as you can!</p>
+
+        <h3>Game Area</h3>
+
+        <table border="1" cellpadding="22">
+            <tr>
+                <td><button id="b0" onclick="clickBox(0)">⬜</button></td>
+                <td><button id="b1" onclick="clickBox(1)">⬜</button></td>
+                <td><button id="b2" onclick="clickBox(2)">⬜</button></td>
+                <td><button id="b3" onclick="clickBox(3)">⬜</button></td>
+            </tr>
+            <tr>
+                <td><button id="b4" onclick="clickBox(4)">⬜</button></td>
+                <td><button id="b5" onclick="clickBox(5)">⬜</button></td>
+                <td><button id="b6" onclick="clickBox(6)">⬜</button></td>
+                <td><button id="b7" onclick="clickBox(7)">⬜</button></td>
+            </tr>
+            <tr>
+                <td><button id="b8" onclick="clickBox(8)">⬜</button></td>
+                <td><button id="b9" onclick="clickBox(9)">⬜</button></td>
+                <td><button id="b10" onclick="clickBox(10)">⬜</button></td>
+                <td><button id="b11" onclick="clickBox(11)">⬜</button></td>
+
+            </tr>
+
+            <tr>
+                <td><button id="b12" onclick="clickBox(12)">⬜</button></td>
+                <td><button id="b13" onclick="clickBox(13)">⬜</button></td>
+                <td><button id="b14" onclick="clickBox(14)">⬜</button></td>
+                <td><button id="b15" onclick="clickBox(15)">⬜</button></td>
+            </tr>
+
+        
+        </table>
+
+        <script>
+            let score = 0;
+            let time=30;
+            let position=-1;
+            let animal=""; 
+            let running=false; 
+            let moveTimer;
+            let gameTimer;
+            
+            function clearBoard(){
+                for(let i=0;i<16;i++){
+                    document.getElementById("b"+i).innerText="⬜";
+
+                }
+            }
+
+            function changeAnimal(){
+                clearBoard();
+
+                position=Math.floor(Math.random()*16);
+
+                if(Math.random()<0.5){
+                    animal="mouse";
+                    document.getElementById("b"+position).innerText="🐭";
+                
+                }else{
+                    animal="cat";
+                    document.getElementById("b"+position).innerText="🐱";
+                }
+            }
+        
+            function clickBox(number){
+                if(!running|| number!==position){
+                    return;
+
+                }
+                if(animal==="mouse"){
+                    score++;
+                    document.getElementById("message").innerText="Great!you caught the mouse!you have scored +1";
+
+                }else{
+                    score-=2;
+                    document.getElementById("message").innerText="ohh! I said you to avoid the cat!! I have deducted 2 points from your scores";
+
+                }
+                document.getElementById("score").innerText=score;
+                position=-1
+                clearBoard();
+            }
+
+            function startGame(){
+                clearInterval(moveTimer);
+                clearInterval(gameTimer);
+                score=0;
+                time=30;
+                position=-1;
+                running=true;
+
+                document.getElementById("score").innerText=score;
+                document.getElementById("time").innerText=time;
+                document.getElementById("message").innerText="hey!what are you waiting for?go and catch the mouse!avoid the cat";
+
+                changeAnimal();
+                moveTimer=setInterval(function(){
+                    if(running){
+                        changeAnimal();
+
+                    }
+                }, 800);
+
+                gameTimer=setInterval(function(){
+                    time--;
+                    document.getElementById("time").innerText=time;
+
+                    if (time<=0){
+                        endGame();
+
+                    }
+                }, 1000);
+
+            }
+
+            function endGame(){
+                running=false;
+                clearInterval(moveTimer); 
+                clearInterval(gameTimer);
+                
+                position=-1;
+                clearBoard();
+                document.getElementById("message").innerText="hey!!time up..let us see how well you played..your final score is "+ score + "!!!!! play one more chance and I am sure that you will definitely score better in the next try!";
+
+            }
+
+        </script>
+
+    </body>
+</html>
