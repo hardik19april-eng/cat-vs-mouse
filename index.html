@@ -4,27 +4,80 @@
         <title>mouse vs cat</title>
     </head>
     <style>
+        h1{
+            color:red;
+            text-align: center;
+        }
+
+        #catchthemouse{
+            color:yellowgreen;
+            
+        }
         body{
-            background-color: rgb(125, 224, 146);
-            color: red;
+            background-color: black;
+            color: aqua;
+        }
+
+        table{
+            margin: auto;
+            border-collapse: collapse;
+        }
+
+        td{
+            width: 100px;
+            height: 100px;
+            padding: 10px;
+            text-align:center;
+            color: blueviolet;
+        }
+        button{
+            width:100px;
+            height: 100px;
+            font-size: 30px;
+            cursor:pointer;
+            color: darkgoldenrod;
+        }
+
+        #score111{
+            color : darkorange;
+        }
+        #time111{
+            color: pink;
+
+
+        }
+        #pointmouse{
+            color: lightblue;
+        }
+        #pointcat{
+            color: lightcoral;
+        }
+        #area{
+            color: lightseagreen;
+        }
+        #quick{
+            color:lightsalmon;
         }
     </style>
     <body>
-        <h1>Mouse vs cat</h1>
-        <p>catch the mouse!!but note that you have to avoid the cat... and also note that you just have 30 seconds</p>
+        
+        
 
-        <h2>score: <span id="score">0</span></h2>
-        <h2>time: <span id="time">30</span>seconds</h2>
+        <h1>Mouse vs cat</h1>
+        <p id="catchthemouse">catch the mouse!!but note that you have to avoid the cat... and also note that you just have 30 seconds</p>
+
+        <h2 id="score111">score: <span id="score">0</span></h2>
+        <h2 id="time111">time: <span id="time">30</span>seconds</h2>
 
         <p id="message">press the start game button to play</p>
         <button onclick="startGame()">start game</button>
 
         <h3>the game has some rules!! you can't play according to your own rules, you have to follow my rules! don't forget that this game is mine..!</h3>
-        <p>mouse = +1 point</p>
-        <p>cat = -2 points</p>
-        <p>click as quickly as you can!</p>
+        <p id ="pointmouse">mouse = +1 point</p>
+        <p id = "pointcat">cat = -2 points</p>
+        <p id="quick">click as quickly as you can!</p>
 
-        <h3>Game Area</h3>
+        <h3 id ="area">Game Area</h3>
 
         <table border="1" cellpadding="22">
             <tr>
@@ -65,6 +118,7 @@
             let running=false; 
             let moveTimer;
             let gameTimer;
+            let bonus=false;
             
             function clearBoard(){
                 for(let i=0;i<16;i++){
@@ -77,14 +131,20 @@
                 clearBoard();
 
                 position=Math.floor(Math.random()*16);
+                bonus=false
 
-                if(Math.random()<0.5){
+                if(Math.random()<0.15){
+                    animal="mouse" 
+                    bonus=true 
+                    document.getElementById("b"+position).innerHTML='<img src="goldenmouse.png" width="75">';
+
+                }else if(Math.random()<0.5){
                     animal="mouse";
-                    document.getElementById("b"+position).innerText="🐭";
+                    document.getElementById("b"+position).innerHTML='<image src="mouse.png" width="75">';
                 
                 }else{
                     animal="cat";
-                    document.getElementById("b"+position).innerText="🐱";
+                    document.getElementById("b"+position).innerHTML='<image src="cat.png" width="75">';
                 }
             }
         
@@ -94,9 +154,16 @@
 
                 }
                 if(animal==="mouse"){
-                    score++;
-                    document.getElementById("message").innerText="Great!you caught the mouse!you have scored +1";
-
+                    if(bonus){
+                        score+=3
+                        document.getElementById("message").innerText="Awesome! you have caught the golden mouse +3";
+                    
+                    }else{
+                        score++;
+                        document.getElementById("message").innerText="great! you caught the mouse +1";
+                
+                    }
+            
                 }else{
                     score-=2;
                     document.getElementById("message").innerText="ohh! I said you to avoid the cat!! I have deducted 2 points from your scores";
@@ -125,7 +192,7 @@
                         changeAnimal();
 
                     }
-                }, 800);
+                }, 900);
 
                 gameTimer=setInterval(function(){
                     time--;
