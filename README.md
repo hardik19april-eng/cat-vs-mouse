@@ -1,21 +1,21 @@
-# Mouse vs Cat 🐭🐱
+# Mouse vs Cat 
 
-Hey! This is a small game I made using HTML and JavaScript. Instead of adding external images, I used the emojis of animals.
+Hey! This is a small game I made using HTML, CSS and JavaScript. I used the pixel images of animals intead of using their emojis.
 
-The game is simple. You have to catch the mouse and avoid the cat.
+The idea is simple: catch the mice and avoid the cats. You have only 30 seconds, so be quick!
 
-**How to play:**
-- Catch the mouse to get +1 point.
-- Click the cat and you lose 2 points.
-- You have only 30 seconds.
-- Try to get the highest score you can!
+### Rules
+- Normal mouse = +1 point
+- Cat = -2 points
+- Golden mouse = +3 points
+- You get 30 seconds to play.
 
-I made a 4×4 game board, and the animals keep changing their positions, so you have to be quick.
-I also added CSS a bit, I changed the background color to a shade of green, and the text color to red.
+### How to play?
+1. Open https://hardik19april-eng.github.io/cat-vs-mouse/
+2. Click on "Start game" button.
+3. Catch the mice before they disappear.
+4. Avoid clicking on the cats!
 
-You can play it here - https://hardik19april-eng.github.io/cat-vs-mouse/
+Hope you enjoy playing it!
 
-Hope you enjoy playing it! 
-
-<img width="1472" height="1030" alt="image" src="https://github.com/user-attachments/assets/129e25b5-d414-49d1-acfa-68c173e99f71" />
-
+<img width="1917" height="1026" alt="Screenshot 2026-12-25 202825" src="https://github.com/user-attachments/assets/db2cc0f4-73da-480f-aa4d-a89332155dd6" />
